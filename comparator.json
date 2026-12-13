@@ -1,0 +1,8 @@
+{
+  "challenge_module": "StewartYuChallenge",
+  "solution_module": "StewartYuSolution",
+  "theorem_names": [
+    "ABC.abc.variants.stewart_yu"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

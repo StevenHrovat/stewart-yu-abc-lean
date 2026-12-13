@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Stewart–Yu bound log c < K rad(abc)^(1/3) (log rad(abc))^3"
+  description: >-
+    There is an absolute constant K > 0 such that log c < K * rad(abc)^(1/3) * (log rad(abc))^3
+    for all coprime positive integers a, b with a + b = c, where rad(n) is the product of the
+    distinct prime factors of n. This unconditional exponential form of the abc conjecture is
+    Theorem 1 of Stewart and Yu (Duke Math. J. 108 (2001)); the abc conjecture itself remains open.
+    The Lean statement is the one formalised in the Formal Conjectures repository
+    (ABC.abc.variants.stewart_yu). The proof does not formalise Stewart and Yu's argument
+    (Baker's method); it derives the statement from Zhang's stronger bound
+    log c <= C * rad(abc)^(2/9 + epsilon), whose Lean proof (Palomar entry
+    PALOMAR-2026-11-20-000025) is imported unchanged as a pinned dependency.
+  authors:
+    - "Steven Hrovat"
+  responsible_maintainers:
+    - "Steven Hrovat"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On the abc conjecture, II"
+    authors: ["C. L. Stewart", "K. Yu"]
+    id: "Duke Math. J. 108 (2001), no. 1, 169–181"
+    type: "paper"
+    location: "Theorem 1"
+    relationship: "independently-proves"
+    note: >-
+      The Lean theorem is the statement of Theorem 1 (with an unspecified absolute constant).
+      Stewart and Yu's proof, via linear forms in p-adic logarithms, is not formalised here.
+    author_endorsement: "not-contacted"
+  - title: "An upper bound for log c in the abc conjecture with exponent 2/9"
+    authors: ["Ruiyi Zhang"]
+    id: "https://doi.org/10.5281/zenodo.24405683"
+    type: "paper"
+    location: "Theorem 1.1"
+    relationship: "other"
+    note: >-
+      The proof here is a short corollary of Theorem 1.1 of this paper (take epsilon = 1/9 and use
+      rad(abc) >= 2). The formal proof of Theorem 1.1 is Zhang's own, imported unchanged.
+      Zhang's paper is recent and AI-assisted and, as far as we know, not peer-reviewed; its
+      Lean proof is kernel-checked.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - title: "An upper bound for log c in the abc conjecture with exponent 2/9 (Palomar PALOMAR-2026-11-20-000025, version 1)"
+    id: "https://github.com/ryzfsu/abc-log-bound-two-ninths"
+    relationship: "builds-on"
+    note: >-
+      Pinned Lake dependency at commit e10c67b33dda8d5c97d6f275d9644a3be7438ee2 (the registered
+      commit of PALOMAR-2026-11-20-000025). The theorem AbcTwoNinths.twoNinths is used unchanged;
+      this repository adds only the bridge to the Stewart–Yu form.
+  - title: "Formal Conjectures (statement ABC.abc.variants.stewart_yu)"
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "other"
+    note: >-
+      Source of the formal statement and of the definition ABC.radical, copied verbatim. This
+      proof is meant to back the formal_proof link requested in review of PR 9920 there.
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11D75", "11J86"]
+
+status:
+  scope: >-
+    One theorem, ABC.abc.variants.stewart_yu, proved unconditionally from the imported theorem
+    AbcTwoNinths.twoNinths.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "ABC.abc.variants.stewart_yu"
+      file: "StewartYuSolution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "AI coding assistant"
+      tool_setup: "The bridge proof was written with AI assistance and checked by the Lean kernel (lake build, #print axioms)."
+  notes: "No automated proof search beyond Lean/Mathlib tactics is claimed. Exact models were not recorded."
+
+fidelity:
+  divergences: >-
+    The statement and ABC.radical are copied verbatim from Formal Conjectures. The inequality is
+    strict, which is equivalent to Stewart and Yu's non-strict form for an unspecified constant.
+    The constant K is not explicit in the statement (it is 2C/(log 2)^3 for Zhang's C with
+    epsilon = 1/9). No hypothesis is weakened or hidden.
+
+review:
+  status: "unchecked"
+  notes: "Lean kernel check only; no independent human referee."
+
+alignment:
+  namespace: "ABC"
+  statements:
+    - source: "Stewart–Yu 2001, Theorem 1"
+      lean: "ABC.abc.variants.stewart_yu"
+      module: "StewartYuChallenge / StewartYuSolution"
+      status: "proved"

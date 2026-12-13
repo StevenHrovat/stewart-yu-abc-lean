@@ -1,0 +1,26 @@
+name = "stewart_yu_abc"
+keywords = ["math"]
+defaultTargets = ["StewartYuChallenge", "StewartYuSolution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "25e572b8074098af3f09d4cb2a4231cbdc584534"
+
+[[require]]
+name = "abcTwoNinths"
+git = "https://github.com/ryzfsu/abc-log-bound-two-ninths"
+rev = "e10c67b33dda8d5c97d6f275d9644a3be7438ee2"
+
+[[lean_lib]]
+name = "StewartYuChallenge"
+
+[[lean_lib]]
+name = "StewartYuSolution"
+
+[[lean_lib]]
+name = "StewartYuAxioms"
